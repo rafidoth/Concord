@@ -6,19 +6,12 @@ export default async function Home() {
 
     let secureText = "";
 
-    // If the user is logged in, grab the access token and call the .NET API
+    // Because of the layout redirect, we know user exists here
     if (user) {
         try {
-            // Automatically handles getting the token (and refreshing it if expired)
             const {token} = await auth0.getAccessToken();
-            console.log("THE TOKEN IS:", token.substring(0, 30) + "...");
-
-            // Make the authenticated call to the .NET backend
             const response = await fetch("http://localhost:5056/api/secure-text", {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                },
-                // We use no-store just to always fetch the latest during testing
+                headers: { Authorization: `Bearer ${token}` },
                 cache: 'no-store'
             });
 
@@ -34,41 +27,18 @@ export default async function Home() {
     }
 
     return (
-        <div>
-            <main>
-                <h1>Auth0 Next.js & .NET Integration</h1>
+        <div className="max-w-4xl">
+            <h1 className="text-3xl font-bold mb-6">Dashboard</h1>
+            
+            <div className="bg-content1 rounded-large shadow-small p-6 border border-divider">
+                <h2 className="text-xl font-semibold mb-2">Welcome back, {user?.name}!</h2>
+                <p className="text-default-500 mb-6">{user?.email}</p>
 
-                {user ? (
-                    <div>
-                        {user.picture && (
-                            <img
-                                src={user.picture}
-                                alt={user.name || "User avatar"}
-                            />
-                        )}
-                        <h2>Welcome, {user.name}!</h2>
-                        <p>{user.email}</p>
-
-                        <div style={{margin: "20px 0", padding: "10px", border: "1px solid black"}}>
-                            <h3>Message from Secure .NET Backend:</h3>
-                            <p><strong>{secureText}</strong></p>
-                        </div>
-
-                        <div>
-                            <a href="/auth/logout">Log Out</a>
-                        </div>
-                    </div>
-                ) : (
-                    <div>
-                        <p>You are not logged in.</p>
-                        <div>
-                            <a href="/auth/login">Log In</a>
-                            <br/>
-                            <a href="/auth/login?screen_hint=signup">Sign Up</a>
-                        </div>
-                    </div>
-                )}
-            </main>
+                <div className="bg-default-100 p-4 rounded-medium">
+                    <h3 className="text-sm font-semibold text-default-600 mb-2">Message from Secure .NET Backend:</h3>
+                    <p className="font-mono text-sm">{secureText}</p>
+                </div>
+            </div>
         </div>
     );
 }
