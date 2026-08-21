@@ -1,5 +1,5 @@
 using concord_api.Features.QuestionSets.Domain.Enums;
-using concord_api.Features.QuestionSets.Models;
+using concord_api.Features.QuestionSets.Domain.Models;
 
 namespace concord_api.Entities;
 

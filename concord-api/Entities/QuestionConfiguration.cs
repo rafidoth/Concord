@@ -1,5 +1,5 @@
 using System.Text.Json;
-using concord_api.Features.QuestionSets.Models;
+using concord_api.Features.QuestionSets.Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
