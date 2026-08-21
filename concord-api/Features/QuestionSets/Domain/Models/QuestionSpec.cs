@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace concord_api.Features.QuestionSets.Models;
+namespace concord_api.Features.QuestionSets.Domain.Models;
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
 [JsonDerivedType(typeof(McqSpec), "mcq")]

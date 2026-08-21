@@ -1,20 +1,20 @@
 using concord_api.Features.QuestionSets.Domain.Enums;
 using concord_api.Features.QuestionSets.Domain.Models;
-using concord_api.Features.QuestionSets.Domain.Models.Questions;
-using concord_api.Features.QuestionSets.Domain.Models.Submissions;
+
+
 
 namespace concord_api.Features.QuestionSets.Domain.Evaluators;
 
-public class McqEvaluator : IQuestionEvaluator
+public class TrueFalseEvaluator : IQuestionEvaluator
 {
-    public QuestionKind Kind => QuestionKind.Mcq;
+    public QuestionKind Kind => QuestionKind.TrueFalse;
 
     public EvaluationResult Evaluate(QuestionSpec spec, Submission submission)
     {
-        var mcqSpec = (McqSpec)spec;
-        var mcqSub = (McqSubmission)submission;
+        var tfSpec = (TrueFalseSpec)spec;
+        var tfSub = (TrueFalseSubmission)submission;
 
-        bool isCorrect = mcqSpec.CorrectChoiceId == mcqSub.ChoiceId;
+        bool isCorrect = tfSpec.CorrectAnswer == tfSub.Answer;
         
         return new EvaluationResult
         {
