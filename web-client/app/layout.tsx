@@ -38,10 +38,12 @@ export default async function RootLayout({children}: { children: React.ReactNode
         >
         <body className="h-full flex flex-col text-foreground bg-background overflow-hidden">
         <Providers>
-            <Sidebar user={session.user}/>
-            <main className="flex-1 overflow-y-auto p-8">
-                {children}
-            </main>
+            <div className="flex flex-1 h-[calc(100vh-64px)] overflow-hidden">
+                <Sidebar user={session.user}/>
+                <main className="flex-1 overflow-y-auto p-8">
+                    {children}
+                </main>
+            </div>
             <UserSync user={session.user}/>
         </Providers>
         </body>
