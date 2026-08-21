@@ -1,12 +1,16 @@
 export interface QuestionSet {
-    Title: string;
-    Description: string;
-    Visibility: string;
-    CreatedBy: User; 
+    id: string;
+    title: string;
+    author: AuthorUser;
+    visibility: "Public" | "Private" | "Organization";
+    lastModified: string; // ISO date string
 }
 
 
-export interface User{
+export interface AuthorUser {
     FirstName: string;
     LastName: string;
+    AvatarUrl: string;
 }
+
+

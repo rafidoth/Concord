@@ -1,6 +1,6 @@
 "use client";
 
-import {useQuestionSets} from "@/lib/api/question-sets";
+import {useQuestionSets} from "@/features/question-sets/api";
 import {useQuestionSetsStore} from "../store/useQuestionSetsStore";
 import {Input, Spinner, Table} from "@heroui/react";
 import {Search} from "lucide-react";
@@ -27,7 +27,8 @@ export function QuestionSetsTable() {
 
     const filteredSets = (questionSets || []).filter((qs) =>
         qs.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        qs.author.toLowerCase().includes(searchQuery.toLowerCase())
+        qs.author.FirstName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        qs.author.LastName.toLowerCase().includes(searchQuery.toLowerCase())
     );
 
     return (
@@ -67,7 +68,8 @@ export function QuestionSetsTable() {
                                     href={`/question-sets/${qs.id}`}
                                 >
                                     <Table.Cell className="font-medium text-foreground">{qs.title}</Table.Cell>
-                                    <Table.Cell className="text-default-600">{qs.author}</Table.Cell>
+                                    <Table.Cell
+                                        className="text-default-600">{qs.author.FirstName + " " + qs.author.LastName}</Table.Cell>
                                     <Table.Cell>
                                             <span
                                                 className={`px-2 py-1 text-xs font-medium rounded-full ${
