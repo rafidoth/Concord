@@ -4,10 +4,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-dm-sans);
-  --font-mono: var(--font-geist-mono);
-  
-  /* HeroUI v3 Custom Theme Colors */
-  --color-primary: #0070F0;
-  --color-secondary: #7828C8;
+    --font-sans: var(--font-dm-sans);
+    --font-mono: var(--font-geist-mono);
+
+    /* HeroUI v3 Custom Theme Colors */
+    --color-primary: #0070F0;
+    --color-secondary: #7828C8;
 }
