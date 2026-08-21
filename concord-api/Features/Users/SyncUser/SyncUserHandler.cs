@@ -12,7 +12,32 @@ public class SyncUserHandler(ApplicationDbContext dbContext) : IRequestHandler<S
     {
         var existingUser = await dbContext.Users.FirstOrDefaultAsync(u => u.Id == request.UserId, cancellationToken);
         if (existingUser != null)
+        {
+            // Update AvatarUrl if it changes, or other properties as needed
+            bool modified = false;
+            if (existingUser.AvatarUrl != request.AvatarUrl)
+            {
+                existingUser.AvatarUrl = request.AvatarUrl;
+                modified = true;
+            }
+            if (existingUser.FirstName != request.FirstName)
+            {
+                existingUser.FirstName = request.FirstName;
+                modified = true;
+            }
+            if (existingUser.LastName != request.LastName)
+            {
+                existingUser.LastName = request.LastName;
+                modified = true;
+            }
+
+            if (modified)
+            {
+                await dbContext.SaveChangesAsync(cancellationToken);
+            }
+            
             return true;
+        }
 
         var user = new User
         {
@@ -20,6 +45,7 @@ public class SyncUserHandler(ApplicationDbContext dbContext) : IRequestHandler<S
             Email = request.Email,
             FirstName = request.FirstName,
             LastName = request.LastName,
+            AvatarUrl = request.AvatarUrl,
             CreatedAt = DateTime.UtcNow
         };
 

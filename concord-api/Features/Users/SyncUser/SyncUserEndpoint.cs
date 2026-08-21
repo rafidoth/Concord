@@ -21,7 +21,8 @@ public class SyncUserEndpoint : IEndpoint
                 UserId: userId,
                 Email: request.Email,
                 FirstName: request.FirstName ?? "",
-                LastName: request.LastName ?? ""
+                LastName: request.LastName ?? "",
+                AvatarUrl: request.AvatarUrl ?? ""
             );
 
             var success = await mediator.Send(command);

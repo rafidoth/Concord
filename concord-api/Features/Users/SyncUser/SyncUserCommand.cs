@@ -6,5 +6,6 @@ public record SyncUserCommand(
     string UserId,
     string Email,
     string FirstName,
-    string LastName
+    string LastName,
+    string AvatarUrl
 ) : IRequest<bool>;

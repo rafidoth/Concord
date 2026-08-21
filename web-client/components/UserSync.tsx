@@ -16,6 +16,7 @@ export default function UserSync({user}: { user?: User | null }) {
                 user.email || "",
                 user.given_name || user.name || "",
                 user.family_name || "",
+                user.picture || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name ?? "User")}&background=random`
             ).then((success) => {
                 if (success) {
                     sessionStorage.setItem(`synced_${userId}`, "true");
