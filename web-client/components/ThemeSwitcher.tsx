@@ -1,7 +1,7 @@
 "use client";
 import {useTheme} from "next-themes";
 import {useEffect, useState} from "react";
-import {Button, Dropdown, DropdownItem, DropdownMenu, DropdownPopover,} from "@heroui/react";
+import {Dropdown, DropdownItem, DropdownMenu, DropdownPopover, DropdownTrigger,} from "@heroui/react";
 
 import {Monitor, Moon, Sun} from "lucide-react";
 
@@ -20,9 +20,13 @@ export function ThemeSwitcher() {
 
     return (
         <Dropdown>
-            <Button size="sm" variant="outline" aria-label="Toggle Theme">
-                <Icon size={16}/> {theme}
-            </Button>
+            <DropdownTrigger
+                className="w-full h-full flex items-center justify-start gap-2"
+                aria-label="Toggle Theme"
+            >
+                <Icon size={16}/>
+                {theme && (theme.charAt(0).toUpperCase() + theme.slice(1))}
+            </DropdownTrigger>
             <DropdownPopover>
                 <DropdownMenu
                     aria-label="Theme Switcher"

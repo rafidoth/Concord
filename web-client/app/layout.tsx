@@ -4,9 +4,8 @@ import Providers from "./providers";
 import "./globals.css";
 import {auth0} from "@/lib/auth0";
 import UserSync from "@/components/UserSync";
-import { redirect } from "next/navigation";
-import { Header } from "@/components/Header";
-import { Sidebar } from "@/components/Sidebar";
+import {redirect} from "next/navigation";
+import {Sidebar} from "@/components/Sidebar";
 
 const dmSans = DM_Sans({
     variable: "--font-dm-sans",
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({children}: { children: React.ReactNode }) {
     const session = await auth0.getSession();
-    
+
     // Globally protect all routes
     if (!session) {
         redirect("/auth/login");
@@ -38,16 +37,13 @@ export default async function RootLayout({children}: { children: React.ReactNode
             className={`${dmSans.variable} ${geistMono.variable} h-full antialiased`}
         >
         <body className="h-full flex flex-col text-foreground bg-background overflow-hidden">
-            <Providers>
-                <Header user={session.user} />
-                <div className="flex flex-1 h-[calc(100vh-64px)] overflow-hidden">
-                    <Sidebar />
-                    <main className="flex-1 overflow-y-auto p-8">
-                        {children}
-                    </main>
-                </div>
-                <UserSync user={session.user} />
-            </Providers>
+        <Providers>
+            <Sidebar user={session.user}/>
+            <main className="flex-1 overflow-y-auto p-8">
+                {children}
+            </main>
+            <UserSync user={session.user}/>
+        </Providers>
         </body>
         </html>
     );
