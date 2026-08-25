@@ -15,10 +15,10 @@ export function TFComponent({ question }: { question: TFQuestion }) {
                 return (
                     <label 
                         key={val}
-                        className={`group flex items-center justify-between w-full p-4 border rounded-large cursor-pointer transition-all ${
+                        className={`group flex items-center justify-between w-full p-4 border rounded-xl cursor-pointer transition-all ${
                             isSelected 
-                                ? "border-primary bg-primary/10" 
-                                : "border-default-200 bg-content1 hover:bg-default-100"
+                                ? "bg-secondary text-white" 
+                                : "border-default-200 bg-content1 hover:bg-secondary/20"
                         }`}
                     >
                         <div className="flex items-center gap-3 w-full">
@@ -27,7 +27,7 @@ export function TFComponent({ question }: { question: TFQuestion }) {
                             }`}>
                                 {isSelected && <div className="w-2.5 h-2.5 rounded-full bg-primary" />}
                             </div>
-                            <span className={`text-medium font-medium capitalize transition-colors ${isSelected ? "text-primary" : "text-foreground"}`}>
+                            <span className={`text-medium font-medium capitalize transition-colors ${isSelected ? "" : "text-foreground"}`}>
                                 {val}
                             </span>
                         </div>
