@@ -1,10 +1,10 @@
 "use client";
 
-import {Dropdown, DropdownItem, DropdownMenu, DropdownPopover, DropdownTrigger} from "@heroui/react";
-import type {User} from "@auth0/nextjs-auth0/types";
-import {ThemeSwitcher} from "@/components/ThemeSwitcher";
+import { Dropdown, DropdownItem, DropdownMenu, DropdownPopover, DropdownTrigger } from "@heroui/react";
+import type { User } from "@auth0/nextjs-auth0/types";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 
-export function UserAvatarMenu({user}: { user: User }) {
+export function UserAvatarMenu({ user }: { user: User }) {
     return (
         <Dropdown>
             <DropdownTrigger>
@@ -34,7 +34,7 @@ export function UserAvatarMenu({user}: { user: User }) {
             <DropdownPopover>
                 <DropdownMenu aria-label="Profile Actions">
                     <DropdownItem key="profile" className="h-14 gap-2">
-                        <ThemeSwitcher/>
+                        <ThemeSwitcher />
                     </DropdownItem>
 
                     <DropdownItem key="logout" href="/auth/logout" className="text-danger">

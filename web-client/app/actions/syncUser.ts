@@ -1,10 +1,10 @@
 "use server";
 
-import {auth0} from "@/lib/auth0";
+import { auth0 } from "@/lib/auth0";
 
 export async function syncUserAction(email: string, firstName: string, lastName: string, avatarUrl: string) {
     try {
-        const {token} = await auth0.getAccessToken();
+        const { token } = await auth0.getAccessToken();
 
         const res = await fetch("http://localhost:5056/api/users/sync", {
             method: "POST",
@@ -12,11 +12,11 @@ export async function syncUserAction(email: string, firstName: string, lastName:
                 "Content-Type": "application/json",
                 "Authorization": `Bearer ${token}`
             },
-            body: JSON.stringify({email, firstName, lastName, avatarUrl})
+            body: JSON.stringify({ email, firstName, lastName, avatarUrl })
         });
 
         if (!res.ok) {
-            console.error(`Failed to sync user to .NET: ${res.status} ${res.statusText}`);
+            console.error(`Failed to sync user to Backend: ${res.status} ${res.statusText}`);
             return false;
         }
 
