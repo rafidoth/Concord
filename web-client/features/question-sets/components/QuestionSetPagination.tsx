@@ -15,14 +15,14 @@ function PaginationSummaryText({ data, userSelectedPage }: QuestionSetPagination
             {data.totalPagesCount === 0
                 ? 0
                 : (userSelectedPage - 1) * data.pageSize + 1}
-            –{Math.min(userSelectedPage * data.pageSize, data.totalPagesCount)} of {data.totalPagesCount}
+            –{Math.min(userSelectedPage * data.pageSize, data.totalItemsCount)} of {data.totalItemsCount}
         </Pagination.Summary>
     );
 }
 
 function PaginationSequenceItems({ data, userSelectedPage }: QuestionSetPaginationProps) {
     const { setPage } = useQuestionSetsStore();
-    
+
     return (
         <>
             {generatePaginationSequence(data.totalPagesCount, userSelectedPage).map((item) =>
@@ -59,9 +59,9 @@ export default function QuestionSetPagination({ data, userSelectedPage }: Questi
                     >
                         <Pagination.PreviousIcon />
                     </Pagination.Previous>
-                    
+
                     <PaginationSequenceItems data={data} userSelectedPage={userSelectedPage} />
-                    
+
                     <Pagination.Next
                         onPress={() => setPage(Math.min(data.totalPagesCount, userSelectedPage + 1))}
                         isDisabled={userSelectedPage >= data.totalPagesCount}
