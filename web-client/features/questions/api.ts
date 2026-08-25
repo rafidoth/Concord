@@ -106,12 +106,12 @@ export const useQuestionsBySetId = (setId: string) => {
     });
 };
 
-export const updateQuestion = async (updated: Question): Promise<Question> => {
+export const updateQuestion = async (updated: Question): Promise<{ success: boolean; message: string }> => {
     await new Promise((resolve) => setTimeout(resolve, 600));
     const index = MOCK_QUESTIONS.findIndex((q) => q.id === updated.id);
     if (index === -1) throw new Error("Question not found");
     MOCK_QUESTIONS[index] = updated;
-    return updated;
+    return { success: true, message: "Question updated successfully" };
 };
 
 export function useUpdateQuestion(setId: string) {
@@ -124,11 +124,12 @@ export function useUpdateQuestion(setId: string) {
     });
 }
 
-export const deleteQuestion = async (questionId: string): Promise<void> => {
+export const deleteQuestion = async (questionId: string): Promise<{ success: boolean; message: string }> => {
     await new Promise((resolve) => setTimeout(resolve, 600));
     const index = MOCK_QUESTIONS.findIndex((q) => q.id === questionId);
     if (index === -1) throw new Error("Question not found");
     MOCK_QUESTIONS.splice(index, 1);
+    return { success: true, message: "Question deleted successfully" };
 };
 
 export function useDeleteQuestion(setId: string) {

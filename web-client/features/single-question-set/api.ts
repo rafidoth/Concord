@@ -17,7 +17,7 @@ export function useQuestionSet(id: string) {
     });
 }
 
-const updateQuestionSet = async (input: UpdateQuestionSet) => {
+const updateQuestionSet = async (input: UpdateQuestionSet): Promise<{ success: boolean; message: string }> => {
     await new Promise((resolve) => setTimeout(resolve, 500));
 
     const index = MOCK_QUESTION_SETS.findIndex((qs) => qs.id === input.id);
@@ -31,6 +31,7 @@ const updateQuestionSet = async (input: UpdateQuestionSet) => {
     };
 
     MOCK_QUESTION_SETS[index] = updated;
+    return { success: true, message: "Question set updated successfully" };
 };
 
 export function useUpdateQuestionSet() {
