@@ -17,6 +17,7 @@ export interface MCQQuestion extends BaseQuestion {
 
 export interface FIBQuestion extends BaseQuestion {
     type: "FIB";
+    blankSpaceIndices: number;
     correctAnswers: string[];
 }
 
