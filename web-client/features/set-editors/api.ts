@@ -33,51 +33,53 @@ export function useEditors(setId: string) {
     });
 }
 
-const fetchUsers = async (): Promise<EditorUser[]> => {
-    // Simulate network delay
-    await new Promise((resolve) => setTimeout(resolve, 400));
-    return [...MOCK_USERS];
-};
-
-export function useUsers() {
-    return useQuery({
-        queryKey: ["users-directory"],
-        queryFn: fetchUsers,
-    });
-}
-
-const addEditor = async (setId: string, userId: string): Promise<EditorUser[]> => {
+const addEditor = async (
+    setId: string,
+    email: string
+): Promise<{ success: boolean; message: string }> => {
     await new Promise((resolve) => setTimeout(resolve, 600));
 
-    const editors = MOCK_SET_EDITORS[setId] ?? [];
-    if (editors.some((editor) => editor.id === userId)) {
-        throw new Error("User is already an editor of this set.");
+    const normalizedEmail = email.trim().toLowerCase();
+    const user = MOCK_USERS.find((u) => u.Email.toLowerCase() === normalizedEmail);
+
+    if (!user) {
+        return {
+            success: false,
+            message: `No user found with email "${email.trim()}".`,
+        };
     }
 
-    const user = MOCK_USERS.find((u) => u.id === userId);
-    if (!user) throw new Error("User not found.");
+    const editors = MOCK_SET_EDITORS[setId] ?? [];
+    if (editors.some((editor) => editor.id === user.id)) {
+        return {
+            success: false,
+            message: "User is already an editor of this set.",
+        };
+    }
 
     MOCK_SET_EDITORS[setId] = [...editors, user];
-    return [...MOCK_SET_EDITORS[setId]];
+    return { success: true, message: "Editor added successfully" };
 };
 
 export function useAddEditor(setId: string) {
     const queryClient = useQueryClient();
 
     return useMutation({
-        mutationFn: (userId: string) => addEditor(setId, userId),
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["question-set-editors", setId] });
+        mutationFn: (email: string) => addEditor(setId, email),
+        onSuccess: (result) => {
+            if (result.success) {
+                queryClient.invalidateQueries({ queryKey: ["question-set-editors", setId] });
+            }
         },
     });
 }
 
-const removeEditor = async (setId: string, userId: string): Promise<EditorUser[]> => {
+const removeEditor = async (setId: string, userId: string): Promise<{ success: boolean; message: string }> => {
     await new Promise((resolve) => setTimeout(resolve, 600));
 
     const editors = MOCK_SET_EDITORS[setId] ?? [];
     MOCK_SET_EDITORS[setId] = editors.filter((editor) => editor.id !== userId);
-    return [...MOCK_SET_EDITORS[setId]];
+    return { success: true, message: "Editor removed successfully" };
 };
 
 export function useRemoveEditor(setId: string) {

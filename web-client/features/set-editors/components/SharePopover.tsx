@@ -5,7 +5,7 @@ import { Avatar, Button, Chip, Popover, Spinner } from "@heroui/react";
 import { Share2, Trash2 } from "lucide-react";
 import type { QuestionSet } from "@/features/question-sets/types";
 import { useEditors, useRemoveEditor } from "../api";
-import { AddEditorModal } from "./AddEditorModal";
+import { AddEditorForm } from "./AddEditorForm";
 
 interface SharePopoverProps {
     questionSet: QuestionSet;
@@ -139,10 +139,7 @@ export function SharePopover({ questionSet }: SharePopoverProps) {
                             <p className="text-tiny text-danger">{removeError}</p>
                         )}
 
-                        <AddEditorModal
-                            setId={questionSet.id}
-                            existingEditorIds={(editors ?? []).map((editor) => editor.id)}
-                        />
+                        <AddEditorForm setId={questionSet.id} />
                     </div>
                 </Popover.Dialog>
             </Popover.Content>
