@@ -13,7 +13,7 @@ public abstract class QuestionSpec
 
 public class McqSpec : QuestionSpec
 {
-    public List<Choice> Choices { get; set; } = new();
+    public List<Choice> Choices { get; set; } = [];
     public string CorrectChoiceId { get; set; } = string.Empty;
 }
 
@@ -30,7 +30,7 @@ public class TrueFalseSpec : QuestionSpec
 
 public class FillInBlankSpec : QuestionSpec
 {
-    public List<string> AcceptedAnswers { get; set; } = new();
+    public List<string> AcceptedAnswers { get; set; } = [];
     public bool CaseSensitive { get; set; }
 }
 
