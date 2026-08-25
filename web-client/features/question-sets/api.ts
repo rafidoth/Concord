@@ -155,7 +155,6 @@ const getFullName = (qs: QuestionSet) => `${qs.author.FirstName} ${qs.author.Las
 const fetchQuestionSets = async (
     params: QuestionSetsQueryParams
 ): Promise<PaginatedResponse<QuestionSet>> => {
-    // Simulate network delay
     await new Promise((resolve) => setTimeout(resolve, 600));
 
     const search = params.search.trim().toLowerCase();
