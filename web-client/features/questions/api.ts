@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Question } from "./types";
 
 export const MOCK_QUESTIONS: Question[] = [
@@ -42,6 +42,7 @@ export const MOCK_QUESTIONS: Question[] = [
         questionText: "To declare a state variable in React, you use the ___ hook.",
         difficulty: "Easy",
         position: 5,
+        blankSpaceIndices: 10,
         correctAnswers: ["useState"],
     },
     {
@@ -50,6 +51,7 @@ export const MOCK_QUESTIONS: Question[] = [
         questionText: "The primary language used to style web pages is ___.",
         difficulty: "Easy",
         position: 6,
+        blankSpaceIndices: 9,
         correctAnswers: ["CSS"],
     },
     {
@@ -85,12 +87,13 @@ export const MOCK_QUESTIONS: Question[] = [
         questionText: "The ___ pattern separates read and write operations, commonly used in CQRS.",
         difficulty: "Hard",
         position: 10,
+        blankSpaceIndices: 1,
         correctAnswers: ["CQRS"],
     },
 ];
 
+
 export const fetchQuestionsBySetId = async (setId: string): Promise<Question[]> => {
-    // Simulate network delay
     await new Promise((resolve) => setTimeout(resolve, 800));
     return MOCK_QUESTIONS.sort((a, b) => a.position - b.position);
 };
@@ -102,3 +105,38 @@ export const useQuestionsBySetId = (setId: string) => {
         enabled: !!setId,
     });
 };
+
+export const updateQuestion = async (updated: Question): Promise<Question> => {
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    const index = MOCK_QUESTIONS.findIndex((q) => q.id === updated.id);
+    if (index === -1) throw new Error("Question not found");
+    MOCK_QUESTIONS[index] = updated;
+    return updated;
+};
+
+export function useUpdateQuestion(setId: string) {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: updateQuestion,
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["questions", setId] });
+        },
+    });
+}
+
+export const deleteQuestion = async (questionId: string): Promise<void> => {
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    const index = MOCK_QUESTIONS.findIndex((q) => q.id === questionId);
+    if (index === -1) throw new Error("Question not found");
+    MOCK_QUESTIONS.splice(index, 1);
+};
+
+export function useDeleteQuestion(setId: string) {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: deleteQuestion,
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["questions", setId] });
+        },
+    });
+}

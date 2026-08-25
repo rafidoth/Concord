@@ -5,7 +5,12 @@ import {QuestionCard} from "./QuestionCard";
 import {Spinner} from "@heroui/react";
 import {Question} from "@/features/questions/types";
 
-export function QuestionList({setId}: { setId: string }) {
+interface QuestionListProps {
+    setId: string;
+    isOwner?: boolean;
+}
+
+export function QuestionList({setId, isOwner = false}: QuestionListProps) {
     const {data: questions, isLoading, error} = useQuestionsBySetId(setId);
 
     if (isLoading) {
@@ -35,7 +40,7 @@ export function QuestionList({setId}: { setId: string }) {
     return (
         <div className="flex flex-col gap-2">
             {questions.map((question: Question) => (
-                <QuestionCard key={question.id} question={question}/>
+                <QuestionCard key={question.id} question={question} setId={setId} isOwner={isOwner}/>
             ))}
         </div>
     );

@@ -6,8 +6,16 @@ import {MCQComponent} from "./MCQComponent";
 import {FIBComponent} from "./FIBComponent";
 import {TFComponent} from "./TFComponent";
 import {SQComponent} from "./SQComponent";
+import {EditQuestionModal} from "./EditQuestionModal";
+import {DeleteQuestionModal} from "./DeleteQuestionModal";
 
-export function QuestionCard({question}: { question: Question }) {
+interface QuestionCardProps {
+    question: Question;
+    setId: string;
+    isOwner?: boolean;
+}
+
+export function QuestionCard({question, setId, isOwner = false}: QuestionCardProps) {
     // Pick badge color based on difficulty
     const getDifficultyColor = (difficulty: string) => {
         switch (difficulty) {
@@ -36,10 +44,18 @@ export function QuestionCard({question}: { question: Question }) {
                         </p>
                     </div>
                 </div>
-                <span
-                    className={`px-2 py-1 text-xs font-semibold rounded-full ${getDifficultyColor(question.difficulty)}`}>
-                    {question.difficulty}
-                </span>
+                <div className="flex items-center gap-2">
+                    <span
+                        className={`px-2 py-1 text-xs font-semibold rounded-full ${getDifficultyColor(question.difficulty)}`}>
+                        {question.difficulty}
+                    </span>
+                    {isOwner && (
+                        <>
+                            <EditQuestionModal question={question} setId={setId} />
+                            <DeleteQuestionModal questionId={question.id} setId={setId} />
+                        </>
+                    )}
+                </div>
             </div>
 
             <hr className="border-divider"/>
