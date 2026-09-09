@@ -1,14 +1,14 @@
-using concord_api.Features.QuestionSets.Domain.Enums;
-using concord_api.Features.QuestionSets.Domain.Models;
+using concord_api.Features.QuestionSets.Enums;
+using concord_api.Features.QuestionSets.Models;
 
 namespace concord_api.Entities;
 
 public class Question
 {
-    public string Id { get; set; } = Guid.NewGuid().ToString();
-    public string SetId { get; set; } = string.Empty;
+    public Guid Id { get; set; }
+    public Guid SetId { get; set; }
     public QuestionKind Kind { get; set; }
-    public string Prompt { get; set; } = string.Empty;
+    public string QuestionText { get; set; } = string.Empty;
     public Difficulty Difficulty { get; set; } = Difficulty.Medium;
     public string Explanation { get; set; } = string.Empty;
     public int Position { get; set; }

@@ -1,5 +1,5 @@
 using System.Text.Json;
-using concord_api.Features.QuestionSets.Domain.Models;
+using concord_api.Features.QuestionSets.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -22,5 +22,8 @@ public class QuestionConfiguration : IEntityTypeConfiguration<Question>
                 v => JsonSerializer.Serialize(v, JsonSerializerOptions.Default),
                 v => JsonSerializer.Deserialize<QuestionSpec>(v, JsonSerializerOptions.Default)!
             );
+
+        builder.HasIndex(q => new { q.SetId, q.Position })
+            .IsUnique();
     }
 }
