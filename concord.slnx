@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="concord-api/concord-api.csproj" />
+  <Project Path="Concord.Tests/Concord.Tests.csproj" />
+</Solution>

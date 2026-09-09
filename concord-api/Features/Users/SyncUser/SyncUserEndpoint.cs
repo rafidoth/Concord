@@ -1,9 +1,6 @@
 using System.Security.Claims;
 using concord_api.Extensions;
 using MediatR;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Routing;
 
 namespace concord_api.Features.Users.SyncUser;
 

@@ -1,9 +1,8 @@
-using concord_api.Features.QuestionSets.Domain.Enums;
-using concord_api.Features.QuestionSets.Domain.Models;
+using concord_api.Features.QuestionSets.Domain.Evaluators;
+using concord_api.Features.QuestionSets.Enums;
+using concord_api.Features.QuestionSets.Models;
 
-
-
-namespace concord_api.Features.QuestionSets.Domain.Evaluators;
+namespace concord_api.Features.QuestionSets.Evaluators;
 
 public class TrueFalseEvaluator : IQuestionEvaluator
 {
@@ -14,8 +13,8 @@ public class TrueFalseEvaluator : IQuestionEvaluator
         var tfSpec = (TrueFalseSpec)spec;
         var tfSub = (TrueFalseSubmission)submission;
 
-        bool isCorrect = tfSpec.CorrectAnswer == tfSub.Answer;
-        
+        var isCorrect = tfSpec.CorrectAnswer == tfSub.Answer;
+
         return new EvaluationResult
         {
             IsCorrect = isCorrect,

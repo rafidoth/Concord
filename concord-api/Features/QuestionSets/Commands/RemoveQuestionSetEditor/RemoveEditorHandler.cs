@@ -1,6 +1,6 @@
 using MediatR;
 
-namespace concord_api.Features.QuestionSets.Commands.RemoveEditor;
+namespace concord_api.Features.QuestionSets.Commands.RemoveQuestionSetEditor;
 
 public class RemoveEditorHandler : IRequestHandler<RemoveEditorCommand, bool>
 {

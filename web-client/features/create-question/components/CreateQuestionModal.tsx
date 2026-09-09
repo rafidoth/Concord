@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button, Modal, Spinner, useOverlayState } from "@heroui/react";
 import { Plus } from "lucide-react";
+import { useRouter } from "next/navigation";
 import type { QuestionType } from "@/features/questions/types";
 import { useCreateQuestion } from "../api";
 import {
@@ -56,6 +57,7 @@ interface CreateQuestionModalProps {
 }
 
 export function CreateQuestionModal({ setId }: CreateQuestionModalProps) {
+    const router = useRouter();
     const state = useOverlayState();
     const [form, setForm] = useState<CreateQuestionForm>(createDefaultForm("MCQ"));
     const [errors, setErrors] = useState<string[]>([]);
@@ -77,10 +79,13 @@ export function CreateQuestionModal({ setId }: CreateQuestionModalProps) {
         if (validationErrors.length > 0) return;
 
         createQuestion(toNewQuestionInput(form), {
-            onSuccess: () => {
+            onSuccess: (data) => {
                 setForm(createDefaultForm(form.type));
                 setErrors([]);
                 state.close();
+                if (setId === "new" && data.questionSetId) {
+                    router.push(`/question-sets/${data.questionSetId}`);
+                }
             },
         });
     };
@@ -111,19 +116,17 @@ export function CreateQuestionModal({ setId }: CreateQuestionModalProps) {
                                             type="button"
                                             onClick={() => handleTypeChange(option.value)}
                                             aria-pressed={isSelected}
-                                            className={`flex flex-col items-start gap-1 p-3 rounded-xl border text-left transition-colors cursor-pointer ${
-                                                isSelected
-                                                    ? "border-primary bg-primary/5"
-                                                    : "border-default-200 hover:bg-default-100"
-                                            }`}
+                                            className={`flex flex-col items-start gap-1 p-3 rounded-xl border text-left transition-colors cursor-pointer ${isSelected
+                                                ? "border-primary bg-primary/5"
+                                                : "border-default-200 hover:bg-default-100"
+                                                }`}
                                         >
                                             <span className="flex items-center gap-2 text-small font-semibold text-foreground">
                                                 <Icon
-                                                    className={`w-4 h-4 ${
-                                                        isSelected
-                                                            ? "text-primary"
-                                                            : "text-default-400"
-                                                    }`}
+                                                    className={`w-4 h-4 ${isSelected
+                                                        ? "text-primary"
+                                                        : "text-default-400"
+                                                        }`}
                                                 />
                                                 {option.label}
                                             </span>

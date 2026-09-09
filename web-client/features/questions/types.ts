@@ -12,13 +12,14 @@ export interface BaseQuestion {
 export interface MCQQuestion extends BaseQuestion {
     type: "MCQ";
     choices: string[];
-    correctOptionIndices: number
+    correctOptionIndices: number;
 }
 
 export interface FIBQuestion extends BaseQuestion {
     type: "FIB";
     blankSpaceIndices: number;
     correctAnswers: string[];
+    caseSensitive?: boolean;
 }
 
 export interface TFQuestion extends BaseQuestion {

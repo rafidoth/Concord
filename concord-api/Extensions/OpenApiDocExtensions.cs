@@ -1,22 +1,50 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.OpenApi;
+using Microsoft.OpenApi;
 using Scalar.AspNetCore;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.AspNetCore.Builder;
 
-namespace concord_api.Extensions
+namespace concord_api.Extensions;
+
+public static class OpenApiDocExtensions
 {
-    public static class OpenApiDocExtensions
+    public static IServiceCollection AddApiDoc(this IServiceCollection services)
     {
-        public static IServiceCollection AddApiDoc(this IServiceCollection services)
-        {
-            services.AddOpenApi();
-            return services;
-        }
+        services.AddOpenApi(options => { options.AddDocumentTransformer<BearerSecuritySchemeTransformer>(); });
+        return services;
+    }
 
-        public static WebApplication ConfigureApiDoc(this WebApplication app)
+    public static void ConfigureApiDoc(this WebApplication app, IConfiguration configuration)
+    {
+        app.MapOpenApi();
+        app.MapScalarApiReference(options =>
         {
-            app.MapOpenApi();
-            app.MapScalarApiReference();
-            return app;
-        }
+            options.AddPreferredSecuritySchemes("BearerAuth")
+                .AddHttpAuthentication("BearerAuth",
+                    auth => { auth.Token = configuration["Auth0:TestingToken"]; })
+                .EnablePersistentAuthentication();
+        });
+    }
+}
+
+public sealed class BearerSecuritySchemeTransformer : IOpenApiDocumentTransformer
+{
+    public Task TransformAsync(OpenApiDocument document, OpenApiDocumentTransformerContext context,
+        CancellationToken cancellationToken)
+    {
+        IDictionary<string, IOpenApiSecurityScheme> requirements = new Dictionary<string, IOpenApiSecurityScheme>
+        {
+            ["Bearer"] = new OpenApiSecurityScheme
+            {
+                Type = SecuritySchemeType.Http,
+                Scheme = "bearer",
+                BearerFormat = "JWT",
+                Description = "Enter your JWT token to authenticate."
+            }
+        };
+
+        document.Components ??= new OpenApiComponents();
+        document.Components.SecuritySchemes = requirements;
+
+        return Task.CompletedTask;
     }
 }

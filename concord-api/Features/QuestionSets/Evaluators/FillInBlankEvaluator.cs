@@ -1,9 +1,8 @@
-using concord_api.Features.QuestionSets.Domain.Enums;
-using concord_api.Features.QuestionSets.Domain.Models;
+using concord_api.Features.QuestionSets.Domain.Evaluators;
+using concord_api.Features.QuestionSets.Enums;
+using concord_api.Features.QuestionSets.Models;
 
-
-
-namespace concord_api.Features.QuestionSets.Domain.Evaluators;
+namespace concord_api.Features.QuestionSets.Evaluators;
 
 public class FillInBlankEvaluator : IQuestionEvaluator
 {
@@ -18,7 +17,6 @@ public class FillInBlankEvaluator : IQuestionEvaluator
         var isCorrect = false;
 
         foreach (var accepted in fibSpec.AcceptedAnswers)
-        {
             if (fibSpec.CaseSensitive)
             {
                 if (accepted.Trim() == normalizedAnswer)
@@ -35,8 +33,7 @@ public class FillInBlankEvaluator : IQuestionEvaluator
                     break;
                 }
             }
-        }
-        
+
         return new EvaluationResult
         {
             IsCorrect = isCorrect,

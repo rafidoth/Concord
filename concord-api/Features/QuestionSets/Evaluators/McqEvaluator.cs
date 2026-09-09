@@ -1,9 +1,8 @@
-using concord_api.Features.QuestionSets.Domain.Enums;
-using concord_api.Features.QuestionSets.Domain.Models;
+using concord_api.Features.QuestionSets.Domain.Evaluators;
+using concord_api.Features.QuestionSets.Enums;
+using concord_api.Features.QuestionSets.Models;
 
-
-
-namespace concord_api.Features.QuestionSets.Domain.Evaluators;
+namespace concord_api.Features.QuestionSets.Evaluators;
 
 public class McqEvaluator : IQuestionEvaluator
 {
@@ -14,8 +13,8 @@ public class McqEvaluator : IQuestionEvaluator
         var mcqSpec = (McqSpec)spec;
         var mcqSub = (McqSubmission)submission;
 
-        bool isCorrect = mcqSpec.CorrectChoiceId == mcqSub.ChoiceId;
-        
+        var isCorrect = mcqSpec.CorrectChoiceId == mcqSub.ChoiceId;
+
         return new EvaluationResult
         {
             IsCorrect = isCorrect,

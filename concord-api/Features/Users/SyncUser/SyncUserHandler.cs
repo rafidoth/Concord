@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace concord_api.Features.Users.SyncUser;
 
-public class SyncUserHandler(ApplicationDbContext dbContext) : IRequestHandler<SyncUserCommand, bool>
+public class SyncUserHandler(ConcordDbContext dbContext) : IRequestHandler<SyncUserCommand, bool>
 {
     public async Task<bool> Handle(SyncUserCommand request, CancellationToken cancellationToken)
     {

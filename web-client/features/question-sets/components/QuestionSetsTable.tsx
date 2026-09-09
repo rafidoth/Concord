@@ -1,12 +1,13 @@
 "use client";
 
-import { Spinner } from "@heroui/react";
+import { Button, Spinner } from "@heroui/react";
 import { useQuestionSets } from "@/features/question-sets/api";
 import { useQuestionSetsStore } from "../store/useQuestionSetsStore";
 import { clamp } from "./PaginationUtility";
 import QuestionSetPagination from "./QuestionSetPagination";
 import { QuestionSetFilters } from "./QuestionSetFilters";
 import { QuestionSetDataTable } from "./QuestionSetDataTable";
+import { useRouter } from "next/navigation";
 
 function LoadingState() {
     return (
@@ -25,6 +26,7 @@ function ErrorState() {
 }
 
 export function QuestionSetsTable() {
+    const router = useRouter()
     const { page, pageSize, search, visibility, sortBy, sortDirection } = useQuestionSetsStore();
 
     const { data, isPending, error } = useQuestionSets({
@@ -46,11 +48,13 @@ export function QuestionSetsTable() {
 
     const safePage = clamp(page, data!.totalPagesCount);
 
+
     return (
         <div className="flex flex-col gap-4">
             <QuestionSetFilters />
+            <Button variant="outline" onClick={() => router.push("/question-sets/new")}>Create New</Button>
             <QuestionSetDataTable data={data!} />
             <QuestionSetPagination data={data!} userSelectedPage={safePage} />
-        </div>
+        </div >
     );
 }

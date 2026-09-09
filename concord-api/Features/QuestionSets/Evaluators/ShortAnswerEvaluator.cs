@@ -1,9 +1,8 @@
-using concord_api.Features.QuestionSets.Domain.Enums;
-using concord_api.Features.QuestionSets.Domain.Models;
+using concord_api.Features.QuestionSets.Domain.Evaluators;
+using concord_api.Features.QuestionSets.Enums;
+using concord_api.Features.QuestionSets.Models;
 
-
-
-namespace concord_api.Features.QuestionSets.Domain.Evaluators;
+namespace concord_api.Features.QuestionSets.Evaluators;
 
 public class ShortAnswerEvaluator : IQuestionEvaluator
 {
@@ -15,8 +14,9 @@ public class ShortAnswerEvaluator : IQuestionEvaluator
         var saSub = (ShortAnswerSubmission)submission;
 
         // Basic MVP exact match
-        bool isCorrect = string.Equals(saSpec.ModelAnswer.Trim(), saSub.Answer.Trim(), StringComparison.OrdinalIgnoreCase);
-        
+        var isCorrect = string.Equals(saSpec.ModelAnswer.Trim(), saSub.Answer.Trim(),
+            StringComparison.OrdinalIgnoreCase);
+
         return new EvaluationResult
         {
             IsCorrect = isCorrect,

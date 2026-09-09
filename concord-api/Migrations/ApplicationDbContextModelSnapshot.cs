@@ -10,7 +10,7 @@ using concord_api.Data;
 
 namespace concord_api.Migrations
 {
-    [DbContext(typeof(ApplicationDbContext))]
+    [DbContext(typeof(ConcordDbContext))]
     partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
@@ -22,39 +22,11 @@ namespace concord_api.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("concord_api.Entities.Attempt", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("text");
-
-                    b.Property<string>("QuestionSetId")
-                        .HasColumnType("text");
-
-                    b.Property<string>("SetId")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("StartedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("SubmittedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("QuestionSetId");
-
-                    b.ToTable("Attempts");
-                });
-
             modelBuilder.Entity("concord_api.Entities.Question", b =>
                 {
-                    b.Property<string>("Id")
-                        .HasColumnType("text");
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -72,13 +44,12 @@ namespace concord_api.Migrations
                     b.Property<int>("Position")
                         .HasColumnType("integer");
 
-                    b.Property<string>("Prompt")
+                    b.Property<string>("QuestionText")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("SetId")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<Guid>("SetId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Spec")
                         .IsRequired()
@@ -93,11 +64,16 @@ namespace concord_api.Migrations
 
             modelBuilder.Entity("concord_api.Entities.QuestionSet", b =>
                 {
-                    b.Property<string>("Id")
-                        .HasColumnType("text");
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -118,52 +94,7 @@ namespace concord_api.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Sets");
-                });
-
-            modelBuilder.Entity("concord_api.Entities.Response", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("text");
-
-                    b.Property<string>("AttemptId")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Feedback")
-                        .HasColumnType("text");
-
-                    b.Property<bool?>("IsCorrect")
-                        .HasColumnType("boolean");
-
-                    b.Property<decimal?>("MaxScore")
-                        .HasColumnType("numeric");
-
-                    b.Property<string>("QuestionId")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<decimal?>("Score")
-                        .HasColumnType("numeric");
-
-                    b.Property<int?>("Status")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Submission")
-                        .IsRequired()
-                        .HasColumnType("jsonb");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("QuestionId");
-
-                    b.HasIndex("AttemptId", "QuestionId")
-                        .IsUnique();
-
-                    b.ToTable("Responses");
+                    b.ToTable("QuestionSets");
                 });
 
             modelBuilder.Entity("concord_api.Entities.User", b =>
@@ -198,15 +129,6 @@ namespace concord_api.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("concord_api.Entities.Attempt", b =>
-                {
-                    b.HasOne("concord_api.Entities.QuestionSet", "QuestionSet")
-                        .WithMany()
-                        .HasForeignKey("QuestionSetId");
-
-                    b.Navigation("QuestionSet");
-                });
-
             modelBuilder.Entity("concord_api.Entities.Question", b =>
                 {
                     b.HasOne("concord_api.Entities.QuestionSet", "QuestionSet")
@@ -227,30 +149,6 @@ namespace concord_api.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
-                });
-
-            modelBuilder.Entity("concord_api.Entities.Response", b =>
-                {
-                    b.HasOne("concord_api.Entities.Attempt", "Attempt")
-                        .WithMany("Responses")
-                        .HasForeignKey("AttemptId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("concord_api.Entities.Question", "Question")
-                        .WithMany()
-                        .HasForeignKey("QuestionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Attempt");
-
-                    b.Navigation("Question");
-                });
-
-            modelBuilder.Entity("concord_api.Entities.Attempt", b =>
-                {
-                    b.Navigation("Responses");
                 });
 
             modelBuilder.Entity("concord_api.Entities.QuestionSet", b =>

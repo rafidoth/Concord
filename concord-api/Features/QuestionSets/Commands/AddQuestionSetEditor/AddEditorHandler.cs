@@ -1,6 +1,6 @@
 using MediatR;
 
-namespace concord_api.Features.QuestionSets.Commands.AddEditor;
+namespace concord_api.Features.QuestionSets.Commands.AddQuestionSetEditor;
 
 public class AddEditorHandler : IRequestHandler<AddEditorCommand, bool>
 {

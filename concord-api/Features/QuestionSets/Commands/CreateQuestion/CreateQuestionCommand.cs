@@ -1,17 +1,16 @@
+using concord_api.Features.QuestionSets.Enums;
+using concord_api.Features.QuestionSets.Models;
 using MediatR;
 
 namespace concord_api.Features.QuestionSets.Commands.CreateQuestion;
 
 public record CreateQuestionCommand(
-    string SetId,
-    string Type,
+    Guid SetId,
+    string UserId,
+    QuestionKind QuestionKind,
     string QuestionText,
-    string Difficulty,
-    List<string>? Choices,
-    int? CorrectOptionIndices,
-    int? BlankSpaceIndices,
-    List<string>? CorrectAnswers,
-    bool? CorrectAnswer,
-    string? SampleAnswer,
-    int? MaxWords
-) : IRequest<bool>;
+    Difficulty Difficulty,
+    string Explanation,
+    QuestionSpec Spec,
+    bool NewQuestionSetNeeded
+) : IRequest<CreateQuestionCommandResponse>;

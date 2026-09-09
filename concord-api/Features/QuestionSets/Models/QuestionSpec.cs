@@ -1,12 +1,12 @@
 using System.Text.Json.Serialization;
 
-namespace concord_api.Features.QuestionSets.Domain.Models;
+namespace concord_api.Features.QuestionSets.Models;
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
-[JsonDerivedType(typeof(McqSpec), "mcq")]
-[JsonDerivedType(typeof(TrueFalseSpec), "tf")]
-[JsonDerivedType(typeof(FillInBlankSpec), "fib")]
-[JsonDerivedType(typeof(ShortAnswerSpec), "sa")]
+[JsonDerivedType(typeof(McqSpec), "MCQ")]
+[JsonDerivedType(typeof(TrueFalseSpec), "TF")]
+[JsonDerivedType(typeof(FillInBlankSpec), "FIB")]
+[JsonDerivedType(typeof(ShortAnswerSpec), "SQ")]
 public abstract class QuestionSpec
 {
 }
@@ -14,12 +14,12 @@ public abstract class QuestionSpec
 public class McqSpec : QuestionSpec
 {
     public List<Choice> Choices { get; set; } = [];
-    public string CorrectChoiceId { get; set; } = string.Empty;
+    public Guid CorrectChoiceId { get; set; }
 }
 
 public class Choice
 {
-    public string Id { get; set; } = Guid.NewGuid().ToString();
+    public Guid Id { get; set; } = Guid.NewGuid();
     public string Text { get; set; } = string.Empty;
 }
 
@@ -32,9 +32,11 @@ public class FillInBlankSpec : QuestionSpec
 {
     public List<string> AcceptedAnswers { get; set; } = [];
     public bool CaseSensitive { get; set; }
+    public int BlankSpaceIndices { get; set; }
 }
 
 public class ShortAnswerSpec : QuestionSpec
 {
     public string ModelAnswer { get; set; } = string.Empty;
+    public int MaxWordLimit { get; set; }
 }

@@ -1,27 +1,57 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { MOCK_QUESTIONS } from "@/features/questions/api";
-import type { Question } from "@/features/questions/types";
 import type { NewQuestionInput } from "./types";
+import api from "@/lib/axios";
 
-const createQuestion = async (input: NewQuestionInput): Promise<{ success: boolean; message: string }> => {
-    // Simulate network delay
-    await new Promise((resolve) => setTimeout(resolve, 600));
+interface CreateQuestionResponse {
+    success: boolean;
+    message: string;
+    questionSetId?: string;
+    questionId?: string;
+}
 
-    const position =
-        MOCK_QUESTIONS.reduce((max, question) => Math.max(max, question.position), 0) + 1;
-    const question = { id: `q-${Date.now()}`, position, ...input } as Question;
+const createQuestion = async ({
+    setId,
+    input,
+}: {
+    setId: string;
+    input: NewQuestionInput;
+}): Promise<CreateQuestionResponse> => {
+    // Transform flat UI types into the nested backend payload
+    const payload = {
+        type: input.type,
+        questionText: input.questionText,
+        difficulty: input.difficulty,
+        explanation: "",
+        fields: {
+            mcqChoices: input.type === "MCQ" ? input.choices : null,
+            mcqCorrectChoiceIndices: input.type === "MCQ" ? input.correctOptionIndices : null,
+            tfCorrectAnswer: input.type === "TF" ? input.correctAnswer : null,
+            fibCorrectAnswers: input.type === "FIB" ? input.correctAnswers : null,
+            fibCaseSensitive: input.type === "FIB" ? (input.caseSensitive ?? false) : null,
+            fibBlankSpaceIndices: input.type === "FIB" ? input.blankSpaceIndices : null,
+            sqModelAnswer: input.type === "SQ" ? (input.sampleAnswer ?? null) : null,
+            sqMaxWordLimit: input.type === "SQ" ? (input.maxWords ?? null) : null,
+        },
+    };
 
-    MOCK_QUESTIONS.push(question);
-    return { success: true, message: "Question created successfully" };
+    const actualSetId = setId === "0" ? "new" : setId;
+
+    const { data } = await api.post<CreateQuestionResponse>(
+        `/question-sets/${actualSetId}/questions`,
+        payload,
+    );
+    return data;
 };
 
 export function useCreateQuestion(setId: string) {
     const queryClient = useQueryClient();
 
     return useMutation({
-        mutationFn: createQuestion,
+        mutationFn: (input: NewQuestionInput) => createQuestion({ setId, input }),
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["questions", setId] });
+            if (setId !== "0") {
+                queryClient.invalidateQueries({ queryKey: ["questions", setId] });
+            }
         },
     });
 }

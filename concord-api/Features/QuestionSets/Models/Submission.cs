@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace concord_api.Features.QuestionSets.Domain.Models;
+namespace concord_api.Features.QuestionSets.Models;
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
 [JsonDerivedType(typeof(McqSubmission), "mcq")]
@@ -13,7 +13,7 @@ public abstract class Submission
 
 public class McqSubmission : Submission
 {
-    public string ChoiceId { get; set; } = string.Empty;
+    public Guid ChoiceId { get; set; }
 }
 
 public class TrueFalseSubmission : Submission

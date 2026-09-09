@@ -1,4 +1,4 @@
-namespace concord_api.Features.QuestionSets.Domain.Enums;
+namespace concord_api.Features.QuestionSets.Enums;
 
 public enum Difficulty
 {

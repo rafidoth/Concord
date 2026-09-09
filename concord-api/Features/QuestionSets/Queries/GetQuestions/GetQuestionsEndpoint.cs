@@ -12,7 +12,12 @@ public class GetQuestionsEndpoint : IEndpoint
     {
         app.MapGet("api/question-sets/{setId}/questions", async (string setId, IMediator mediator) =>
         {
-            var result = await mediator.Send(new GetQuestionsQuery(setId));
+            if (!Guid.TryParse(setId, out var parsedSetId))
+            {
+                return Results.Ok(Array.Empty<QuestionItemDto>());
+            }
+
+            var result = await mediator.Send(new GetQuestionsQuery(parsedSetId));
             return Results.Ok(result);
         })
         .RequireAuthorization()

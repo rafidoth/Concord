@@ -5,8 +5,9 @@ import { auth0 } from "@/lib/auth0";
 export async function syncUserAction(email: string, firstName: string, lastName: string, avatarUrl: string) {
     try {
         const { token } = await auth0.getAccessToken();
+        const serverUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5056/api";
 
-        const res = await fetch("http://localhost:5056/api/users/sync", {
+        const res = await fetch(`${serverUrl}/users/sync`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

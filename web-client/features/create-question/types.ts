@@ -1,11 +1,27 @@
-import { CircleCheck, ListChecks, PenLine, TextCursorInput, type LucideIcon } from "lucide-react";
-import type { QuestionDifficulty, QuestionType } from "@/features/questions/types";
-import type { FIBQuestion, MCQQuestion, SQQuestion, TFQuestion, Question } from "@/features/questions/types";
+import {
+    CircleCheck,
+    ListChecks,
+    PenLine,
+    TextCursorInput,
+    type LucideIcon,
+} from "lucide-react";
+import type {
+    QuestionDifficulty,
+    QuestionType,
+} from "@/features/questions/types";
+import type {
+    FIBQuestion,
+    MCQQuestion,
+    SQQuestion,
+    TFQuestion,
+    Question,
+} from "@/features/questions/types";
 
 export interface BaseQuestionForm {
     questionText: string;
     difficulty: QuestionDifficulty;
 }
+
 
 export interface MCQQuestionForm extends BaseQuestionForm {
     type: "MCQ";
@@ -31,10 +47,7 @@ export interface SQQuestionForm extends BaseQuestionForm {
 }
 
 export type CreateQuestionForm =
-    | MCQQuestionForm
-    | FIBQuestionForm
-    | TFQuestionForm
-    | SQQuestionForm;
+    MCQQuestionForm | FIBQuestionForm | TFQuestionForm | SQQuestionForm;
 
 export type NewQuestionInput =
     | Omit<MCQQuestion, "id" | "position">
@@ -76,14 +89,23 @@ export const QUESTION_TYPE_OPTIONS: QuestionTypeOption[] = [
     },
 ];
 
-export const DIFFICULTY_OPTIONS: QuestionDifficulty[] = ["Easy", "Medium", "Hard"];
+export const DIFFICULTY_OPTIONS: QuestionDifficulty[] = [
+    "Easy",
+    "Medium",
+    "Hard",
+];
 
 export function createDefaultForm(type: QuestionType): CreateQuestionForm {
     const base = { questionText: "", difficulty: "Easy" as QuestionDifficulty };
 
     switch (type) {
         case "MCQ":
-            return { ...base, type: "MCQ", choices: ["", "", "", ""], correctOptionIndex: 0 };
+            return {
+                ...base,
+                type: "MCQ",
+                choices: ["", "", "", ""],
+                correctOptionIndex: 0,
+            };
         case "FIB":
             return { ...base, type: "FIB", blankWordIndex: null, correctAnswers: "" };
         case "TF":
@@ -117,7 +139,12 @@ export function toNewQuestionInput(form: CreateQuestionForm): NewQuestionInput {
                     .filter(Boolean),
             };
         case "TF":
-            return { type: "TF", questionText, difficulty, correctAnswer: form.correctAnswer };
+            return {
+                type: "TF",
+                questionText,
+                difficulty,
+                correctAnswer: form.correctAnswer,
+            };
         case "SQ":
             return {
                 type: "SQ",

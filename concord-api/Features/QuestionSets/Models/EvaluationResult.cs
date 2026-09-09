@@ -1,6 +1,6 @@
-using concord_api.Features.QuestionSets.Domain.Enums;
+using concord_api.Features.QuestionSets.Enums;
 
-namespace concord_api.Features.QuestionSets.Domain.Models;
+namespace concord_api.Features.QuestionSets.Models;
 
 public class EvaluationResult
 {

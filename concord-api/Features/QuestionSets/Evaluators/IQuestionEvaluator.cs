@@ -1,7 +1,5 @@
-using concord_api.Features.QuestionSets.Domain.Enums;
-using concord_api.Features.QuestionSets.Domain.Models;
-
-
+using concord_api.Features.QuestionSets.Enums;
+using concord_api.Features.QuestionSets.Models;
 
 namespace concord_api.Features.QuestionSets.Domain.Evaluators;
 
